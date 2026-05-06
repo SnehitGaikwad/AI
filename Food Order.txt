@@ -1,0 +1,52 @@
+def food_chatbot():
+    print("🍔 Welcome to Food Ordering Chatbot (Zomato Style)")
+    
+    menu = {
+        "pizza": 250,
+        "burger": 120,
+        "pasta": 180,
+        "sandwich": 100
+    }
+    
+    total = 0
+    
+    print("\nMenu:")
+    for item, price in menu.items():
+        print(f"{item} - ₹{price}")
+    
+    while True:
+        order = input("\nEnter item to order (or 'done' to finish): ").lower()
+        
+        if order == "done":
+            break
+        
+        elif order in menu:
+            qty = int(input(f"Enter quantity of {order}: "))
+            cost = menu[order] * qty
+            total += cost
+            
+            print(f"Added {order} x{qty} → ₹{cost}")
+            
+            # Slogan
+            print("🔥 Slogan: Delicious food, delivered fast!")
+        
+        else:
+            print("Item not available!")
+    
+    print("\nTotal Bill: ₹", total)
+    
+    payment = input("Enter payment mode (Cash/Card/UPI): ")
+    print(f"Payment done via {payment}")
+    
+    # Delivery feedback
+    delivery = input("Was your delivery on time? (yes/no): ").lower()
+    
+    if delivery == "yes":
+        print("😊 Great! Enjoy your meal!")
+    else:
+        print("😔 Sorry for the delay. We'll improve next time!")
+    
+    print("Thank you for ordering! 🍽️")
+
+# Run chatbot
+food_chatbot()

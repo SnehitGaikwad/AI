@@ -1,0 +1,25 @@
+def employee_evaluation():
+    print("👨‍💼 Employee Performance Evaluation System\n")
+    
+    punctuality = int(input("Rate punctuality (1-10): "))
+    communication = int(input("Rate communication skills (1-10): "))
+    teamwork = int(input("Rate teamwork (1-10): "))
+    
+    avg_score = (punctuality + communication + teamwork) / 3
+    
+    print("\nAverage Score:", avg_score)
+    
+    if avg_score >= 8:
+        print("Performance: Excellent ⭐")
+        print("Decision: Promotion Recommended")
+    
+    elif avg_score >= 5:
+        print("Performance: Good 👍")
+        print("Decision: Needs Improvement")
+    
+    else:
+        print("Performance: Poor ❌")
+        print("Decision: Training Required")
+
+# Run
+employee_evaluation()

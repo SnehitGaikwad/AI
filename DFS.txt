@@ -1,0 +1,25 @@
+# DFS using recursion (for a graph)
+
+def dfs(graph, node, visited):
+    if node not in visited:
+        print(node, end=" ")   # Visit the node
+        visited.add(node)      # Mark as visited
+        
+        for neighbour in graph[node]:   # Visit all adjacent nodes
+            dfs(graph, neighbour, visited)
+
+
+# Example graph using adjacency list
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['F'],
+    'F': []
+}
+
+visited = set()
+
+# Start DFS from node 'A'
+dfs(graph, 'A', visited)

@@ -1,0 +1,33 @@
+import heapq
+
+def prims(graph, start):
+    visited = set()
+    min_heap = [(0, start)]   # (weight, node)
+    total_cost = 0
+
+    while min_heap:
+        weight, node = heapq.heappop(min_heap)
+        
+        if node not in visited:
+            visited.add(node)
+            total_cost += weight
+            print(f"Visited: {node}, Edge Cost: {weight}")
+            
+            for neighbor, cost in graph[node]:
+                if neighbor not in visited:
+                    heapq.heappush(min_heap, (cost, neighbor))
+    
+    print("Total Minimum Cost:", total_cost)
+
+
+# Example Graph (Adjacency List)
+graph = {
+    'A': [('B', 2), ('C', 3)],
+    'B': [('A', 2), ('D', 1), ('E', 4)],
+    'C': [('A', 3), ('F', 5)],
+    'D': [('B', 1)],
+    'E': [('B', 4), ('F', 2)],
+    'F': [('C', 5), ('E', 2)]
+}
+
+prims(graph, 'A')

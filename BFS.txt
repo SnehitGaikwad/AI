@@ -1,0 +1,39 @@
+# BFS using recursion
+
+from collections import deque
+
+def bfs_recursive(queue, visited, graph):
+    if not queue:
+        return
+    
+    node = queue.popleft()   # Remove front node from queue
+    print(node, end=" ")     # Visit node
+    
+    for neighbour in graph[node]:
+        if neighbour not in visited:
+            visited.add(neighbour)
+            queue.append(neighbour)
+    
+    # Recursive call
+    bfs_recursive(queue, visited, graph)
+
+
+# Example graph (Adjacency List)
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['F'],
+    'F': []
+}
+
+visited = set()
+queue = deque()
+
+# Start BFS from node 'A'
+start_node = 'A'
+visited.add(start_node)
+queue.append(start_node)
+
+bfs_recursive(queue, visited, graph)

@@ -1,0 +1,28 @@
+def student_chatbot():
+    print("🤖 Student Support Chatbot")
+    print("Type 'exit' to end chat\n")
+    
+    while True:
+        user_input = input("You: ").lower()
+        
+        if user_input == "exit":
+            print("Bot: Thank you! Have a great day 😊")
+            break
+        
+        elif "course" in user_input:
+            print("Bot: We offer courses like BCA, MCA, BSc IT, and Data Science.")
+        
+        elif "schedule" in user_input:
+            print("Bot: Classes run from 9 AM to 4 PM, Monday to Friday.")
+        
+        elif "location" in user_input:
+            print("Bot: Our university is located in Mumbai, India.")
+        
+        elif "fees" in user_input:
+            print("Bot: Fees vary by course. Please visit the admin office for details.")
+        
+        else:
+            print("Bot: Sorry, I didn't understand. Please ask about courses, schedule, or location.")
+
+# Run chatbot
+student_chatbot()
